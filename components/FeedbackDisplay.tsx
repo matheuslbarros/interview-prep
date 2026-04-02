@@ -1,5 +1,6 @@
 "use client";
 
+import { CheckCircle, AlertCircle, Zap, Sparkles } from "lucide-react";
 import type { FeedbackResult } from "@/app/[role]/[questionId]/AnswerClient";
 
 interface Props {
@@ -99,9 +100,9 @@ function FeedbackSection({
             className={`flex items-start gap-3 text-sm p-3 rounded-lg ${color}`}
           >
             <span className="mt-0.5 flex-shrink-0">
-              {title === "Strengths" && "✓"}
-              {title === "Areas to Improve" && "✗"}
-              {title === "Suggestions" && "→"}
+              {title === "Strengths" && <CheckCircle className="w-4 h-4 text-emerald-600" />}
+              {title === "Areas to Improve" && <AlertCircle className="w-4 h-4 text-red-500" />}
+              {title === "Suggestions" && <Zap className="w-4 h-4 text-blue-500" />}
             </span>
             <span className="leading-relaxed">{item}</span>
           </li>
@@ -114,7 +115,9 @@ function FeedbackSection({
 export default function FeedbackDisplay({ feedback }: Props) {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 fade-in">
-      <h2 className="text-base font-bold text-slate-800 mb-6">✨ AI Feedback</h2>
+      <h2 className="text-base font-bold text-slate-800 mb-6 flex items-center gap-2">
+        <Sparkles className="w-4 h-4 text-blue-500" /> AI Feedback
+      </h2>
 
       {/* Score + Summary row */}
       <div className="flex items-center gap-6 mb-6 pb-6 border-b border-slate-100">
@@ -132,31 +135,19 @@ export default function FeedbackDisplay({ feedback }: Props) {
           title="Strengths"
           items={feedback.strengths}
           color="bg-emerald-50 text-emerald-800"
-          icon={
-            <svg className="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          }
+          icon={<CheckCircle className="w-4 h-4 text-emerald-600" />}
         />
         <FeedbackSection
           title="Areas to Improve"
           items={feedback.weaknesses}
           color="bg-red-50 text-red-800"
-          icon={
-            <svg className="w-4 h-4 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          }
+          icon={<AlertCircle className="w-4 h-4 text-red-500" />}
         />
         <FeedbackSection
           title="Suggestions"
           items={feedback.improvements}
           color="bg-blue-50 text-blue-800"
-          icon={
-            <svg className="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          }
+          icon={<Zap className="w-4 h-4 text-blue-500" />}
         />
       </div>
     </div>

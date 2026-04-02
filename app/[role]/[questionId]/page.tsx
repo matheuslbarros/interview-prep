@@ -1,7 +1,16 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight, Monitor, ClipboardList, BarChart2, Palette, Settings2, LucideIcon } from "lucide-react";
 import { getRoleById, getQuestionById, difficultyColors } from "@/lib/questions";
 import AnswerClient from "./AnswerClient";
+
+const roleIconMap: Record<string, LucideIcon> = {
+  "monitor": Monitor,
+  "clipboard-list": ClipboardList,
+  "bar-chart-2": BarChart2,
+  "palette": Palette,
+  "settings-2": Settings2,
+};
 
 interface PageProps {
   params: Promise<{ role: string; questionId: string }>;
@@ -20,6 +29,7 @@ export default async function QuestionPage({ params }: PageProps) {
     currentIndex < role.questions.length - 1
       ? role.questions[currentIndex + 1]
       : null;
+  const RoleIcon = roleIconMap[role.icon] ?? Monitor;
 
   return (
     <div className="fade-in">
@@ -40,8 +50,9 @@ export default async function QuestionPage({ params }: PageProps) {
       <div className="bg-white rounded-2xl border border-slate-200 p-6 mb-6">
         <div className="flex items-start justify-between gap-4 mb-3">
           <div className="flex items-center gap-2">
+            <RoleIcon className="w-4 h-4 text-slate-400" />
             <span className="text-sm font-medium text-slate-400">
-              {role.icon} {role.title}
+              {role.title}
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -70,9 +81,7 @@ export default async function QuestionPage({ params }: PageProps) {
             href={`/${role.id}/${prevQuestion.id}`}
             className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 transition-colors"
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
+            <ChevronLeft className="w-4 h-4" />
             Previous question
           </Link>
         ) : (
@@ -84,9 +93,7 @@ export default async function QuestionPage({ params }: PageProps) {
             className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 transition-colors"
           >
             Next question
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
+            <ChevronRight className="w-4 h-4" />
           </Link>
         ) : (
           <Link
@@ -94,9 +101,7 @@ export default async function QuestionPage({ params }: PageProps) {
             className="flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
           >
             Back to questions
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
+            <ChevronRight className="w-4 h-4" />
           </Link>
         )}
       </div>

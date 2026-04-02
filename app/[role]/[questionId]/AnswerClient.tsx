@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { Mic, ClipboardList, Loader2, AlertCircle } from "lucide-react";
 import VoiceRecorder from "@/components/VoiceRecorder";
 import FeedbackDisplay from "@/components/FeedbackDisplay";
 import type { Question, Role } from "@/lib/questions";
@@ -68,8 +69,8 @@ export default function AnswerClient({ question, role }: Props) {
     <div className="space-y-6">
       {/* Voice Recorder section */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6">
-        <h2 className="text-base font-bold text-slate-800 mb-1">
-          🎙️ Record Your Answer
+        <h2 className="text-base font-bold text-slate-800 mb-1 flex items-center gap-2">
+          <Mic className="w-4 h-4 text-slate-500" /> Record Your Answer
         </h2>
         <p className="text-sm text-slate-400 mb-4">
           Speak clearly. Click &quot;Stop Recording&quot; when done, then submit for feedback.
@@ -89,17 +90,12 @@ export default function AnswerClient({ question, role }: Props) {
             >
               {evalState === "evaluating" ? (
                 <>
-                  <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
-                  </svg>
+                  <Loader2 className="w-4 h-4 animate-spin" />
                   Evaluating your answer...
                 </>
               ) : (
                 <>
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                  </svg>
+                  <ClipboardList className="w-4 h-4" />
                   Get AI Feedback
                 </>
               )}
@@ -127,9 +123,7 @@ export default function AnswerClient({ question, role }: Props) {
       {/* Error */}
       {evalState === "error" && errorMessage && (
         <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600 flex items-start gap-3">
-          <svg className="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+          <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
           <div>
             <strong>Evaluation failed.</strong> {errorMessage}
           </div>

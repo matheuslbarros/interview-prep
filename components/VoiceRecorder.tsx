@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
+import { Mic, Square, RotateCcw, Check } from "lucide-react";
 
 interface VoiceRecorderProps {
   onTranscriptReady: (transcript: string) => void;
@@ -160,9 +161,7 @@ export default function VoiceRecorder({ onTranscriptReady, disabled }: VoiceReco
             disabled={disabled}
             className="flex items-center gap-2 bg-red-500 hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold px-5 py-2.5 rounded-full transition-colors"
           >
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3zm-1-9c0-.55.45-1 1-1s1 .45 1 1v6c0 .55-.45 1-1 1s-1-.45-1-1V6zm6 6c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z" />
-            </svg>
+            <Mic className="w-4 h-4" />
             Start Recording
           </button>
         )}
@@ -172,9 +171,7 @@ export default function VoiceRecorder({ onTranscriptReady, disabled }: VoiceReco
             onClick={stopRecording}
             className="flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold px-5 py-2.5 rounded-full transition-colors"
           >
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6 6h12v12H6z" />
-            </svg>
+            <Square className="w-4 h-4" />
             Stop Recording
           </button>
         )}
@@ -186,15 +183,11 @@ export default function VoiceRecorder({ onTranscriptReady, disabled }: VoiceReco
               disabled={disabled}
               className="flex items-center gap-2 bg-white hover:bg-slate-50 disabled:opacity-50 border border-slate-300 text-slate-700 font-semibold px-5 py-2.5 rounded-full transition-colors"
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
+              <RotateCcw className="w-4 h-4" />
               Record Again
             </button>
             <div className="flex items-center gap-1.5 text-sm text-emerald-600 font-medium">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
+              <Check className="w-4 h-4" />
               Transcription ready
             </div>
           </>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Target } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Interview Prep",
@@ -17,7 +18,7 @@ export default function RootLayout({
         <header className="border-b border-slate-200 bg-white/80 backdrop-blur-sm sticky top-0 z-10">
           <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
             <a href="/" className="flex items-center gap-2 font-semibold text-slate-800 hover:text-slate-600 transition-colors">
-              <span className="text-xl">🎯</span>
+              <Target className="w-5 h-5 text-blue-600" />
               <span>Interview Prep</span>
             </a>
             <span className="text-xs text-slate-400 font-medium">AI-Powered Practice</span>

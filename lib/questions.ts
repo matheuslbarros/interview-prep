@@ -21,7 +21,7 @@ export const roles: Role[] = [
     id: "software-engineer",
     title: "Software Engineer",
     description: "Technical and behavioral questions for software development roles",
-    icon: "💻",
+    icon: "monitor",
     color: "blue",
     questions: [
       {
@@ -78,7 +78,7 @@ export const roles: Role[] = [
     id: "product-manager",
     title: "Product Manager",
     description: "Strategy, execution, and leadership questions for PM roles",
-    icon: "📋",
+    icon: "clipboard-list",
     color: "purple",
     questions: [
       {
@@ -135,7 +135,7 @@ export const roles: Role[] = [
     id: "data-scientist",
     title: "Data Scientist",
     description: "Analytics, ML, and statistical reasoning for data science roles",
-    icon: "📊",
+    icon: "bar-chart-2",
     color: "green",
     questions: [
       {
@@ -192,7 +192,7 @@ export const roles: Role[] = [
     id: "ux-designer",
     title: "UX Designer",
     description: "Design thinking, research, and user experience questions",
-    icon: "🎨",
+    icon: "palette",
     color: "orange",
     questions: [
       {
@@ -249,7 +249,7 @@ export const roles: Role[] = [
     id: "devops-engineer",
     title: "DevOps Engineer",
     description: "Infrastructure, CI/CD, and reliability engineering questions",
-    icon: "⚙️",
+    icon: "settings-2",
     color: "slate",
     questions: [
       {
